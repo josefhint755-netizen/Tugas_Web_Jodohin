@@ -1,0 +1,30 @@
+{
+  "name": "tugas02_web_jodohin",
+  "version": "1.0.0",
+  "description": "Backend aplikasi Jodohin dibuat menggunakan NestJS untuk mengelola data profil pengguna melalui REST API.",
+  "main": "src/main.jsx",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/josefhint755-netizen/Tugas_Web_Jodohin.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/josefhint755-netizen/Tugas_Web_Jodohin/issues"
+  },
+  "homepage": "https://github.com/josefhint755-netizen/Tugas_Web_Jodohin#readme",
+  "dependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0"
+  }
+}

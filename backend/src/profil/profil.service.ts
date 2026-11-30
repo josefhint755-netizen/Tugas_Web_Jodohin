@@ -13,13 +13,14 @@ import { UpdateProfilDto } from './dto/update-profil.dto';
 export class ProfilService {
   constructor(private prisma: PrismaService) {}
 
-  async create(createProfilDto: CreateProfilDto) {
+  async create(createProfilDto: CreateProfilDto, userId: number) {
     const duplicate = await this.prisma.profil.findFirst({
       where: {
         nama: {
           equals: createProfilDto.nama,
           mode: 'insensitive',
         },
+        userId,
       },
     });
 
@@ -28,17 +29,17 @@ export class ProfilService {
     }
 
     return this.prisma.profil.create({
-      data: createProfilDto,
+      data: { ...createProfilDto, userId },
     });
   }
 
-  async findAll() {
-    return this.prisma.profil.findMany();
+  async findAll(userId: number) {
+    return this.prisma.profil.findMany({ where: { userId }, orderBy: { createdAt: 'desc' } });
   }
 
-  async findOne(id: number) {
+  async findOne(id: number, userId: number) {
     const data = await this.prisma.profil.findUnique({
-      where: { id },
+      where: { id, userId },
     });
 
     if (!data) {
@@ -48,8 +49,8 @@ export class ProfilService {
     return data;
   }
 
-  async update(id: number, updateProfilDto: UpdateProfilDto) {
-    await this.findOne(id);
+  async update(id: number, updateProfilDto: UpdateProfilDto, userId: number) {
+    await this.findOne(id, userId);
 
     const namaBaru = updateProfilDto.nama;
 
@@ -61,6 +62,7 @@ export class ProfilService {
             mode: 'insensitive',
           },
           NOT: { id },
+          userId,
         },
       });
 
@@ -75,8 +77,8 @@ export class ProfilService {
     });
   }
 
-  async remove(id: number) {
-    await this.findOne(id);
+  async remove(id: number, userId: number) {
+    await this.findOne(id, userId);
 
     return this.prisma.profil.delete({
       where: { id },
