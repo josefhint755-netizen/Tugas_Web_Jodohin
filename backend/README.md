@@ -1,15 +1,12 @@
 
 # Jodohin Backend
 
-Jodohin adalah aplikasi profil perkenalan. Frontend React/Vite terhubung ke API NestJS dan PostgreSQL melalui Prisma.
+Backend aplikasi Jodohin dibuat menggunakan NestJS untuk mengelola data profil pengguna melalui REST API.
 
 ## Teknologi
 - NestJS
 - TypeScript
 - Node.js
-- PostgreSQL + Prisma
-- React + Vite
-- JWT, bcrypt, Helmet
 
 ## Fitur
 - Menampilkan seluruh profil
@@ -17,8 +14,6 @@ Jodohin adalah aplikasi profil perkenalan. Frontend React/Vite terhubung ke API 
 - Menambahkan profil baru
 - Mengubah data profil
 - Menghapus profil
-- Registrasi dan login JWT
-- Profil bersifat privat dan hanya dapat dikelola pemiliknya
 
 ## Endpoint API
 
@@ -29,26 +24,6 @@ Jodohin adalah aplikasi profil perkenalan. Frontend React/Vite terhubung ke API 
 | POST | /profil | Menambahkan profil |
 | PATCH | /profil/:id | Mengubah profil |
 | DELETE | /profil/:id | Menghapus profil |
-| POST | /auth/register | Daftar dengan email dan password |
-| POST | /auth/login | Masuk dan menerima access token |
-
-Semua endpoint `/profil` memerlukan header `Authorization: Bearer <token>`.
-
-## Menjalankan aplikasi
-
-1. Pastikan PostgreSQL aktif dan database `jodohin_db` tersedia. Atur `DATABASE_URL` pada `backend/.env`.
-2. Atur `JWT_SECRET` pada `backend/.env` menjadi rahasia acak minimal 32 karakter (jangan commit rahasia).
-3. Dari folder `backend`: `npm install`, `npx prisma migrate deploy`, `npx prisma generate`, lalu `npm run start:dev`.
-4. Dari folder utama: `npm install`, lalu `npm run dev` dan buka `http://localhost:5173`.
-
-## Keamanan
-
-- Password di-hash dengan bcryptjs (kompatibel format bcrypt) cost 12; password tidak pernah dikirim kembali dari API.
-- JWT bertanda tangan HS256 berlaku satu jam. Guard memvalidasi token untuk seluruh operasi profil; data profil dibatasi berdasarkan ID pemilik.
-- Helmet mengatur security headers. Login dibatasi 10 percobaan per alamat IP setiap 15 menit.
-- Mitigasi SQL injection: query Prisma menggunakan operasi terparameterisasi (`findUnique`, `create`, `update`, dan `delete`), bukan merangkai input pengguna menjadi SQL mentah. Validasi DTO hanya menerima field dan format yang diizinkan.
-- Mitigasi XSS dasar: antarmuka React merender teks profil sebagai teks, bukan HTML mentah; jangan menambahkan `dangerouslySetInnerHTML` untuk data pengguna.
-- JWT disimpan di localStorage untuk contoh praktikum; untuk deployment perlu HTTPS dan strategi penyimpanan token yang lebih tahan terhadap XSS.
 
 ## Cara Menjalankan
 
