@@ -65,7 +65,17 @@ DELETE
 
 
 
+**WEEK12**
+SEBELUM
+<img width="663" height="477" alt="image" src="https://github.com/user-attachments/assets/17254c8b-7dbe-431d-adcf-5d6d246964f2" />
+<img width="667" height="365" alt="image" src="https://github.com/user-attachments/assets/ce1c1632-8b19-45b4-a965-cbccd668720a" />
+<img width="662" height="422" alt="image" src="https://github.com/user-attachments/assets/d0101d82-25f3-4e1c-ba75-0247baba9516" />
 
+SESUDAH
+<img width="1012" height="473" alt="image" src="https://github.com/user-attachments/assets/f6a4e6f3-dd94-4824-8659-958d90153c19" />
+<img width="670" height="605" alt="image" src="https://github.com/user-attachments/assets/49aea8d5-c4cb-4082-80cc-373f29da6008" />
+<img width="665" height="351" alt="image" src="https://github.com/user-attachments/assets/16d6aa87-58e7-4c70-989b-29dac99ba921" />
+<img width="648" height="257" alt="image" src="https://github.com/user-attachments/assets/f3a05931-fbff-4726-b850-a99b52889521" />
 
 
 
