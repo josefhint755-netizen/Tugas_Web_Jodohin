@@ -77,6 +77,16 @@ SESUDAH
 <img width="665" height="351" alt="image" src="https://github.com/user-attachments/assets/16d6aa87-58e7-4c70-989b-29dac99ba921" />
 <img width="648" height="257" alt="image" src="https://github.com/user-attachments/assets/f3a05931-fbff-4726-b850-a99b52889521" />
 
+**WEEK 13**
+Implementasi AI
+<img width="487" height="788" alt="image" src="https://github.com/user-attachments/assets/6571be37-4c7c-4fce-bfb8-342e4acfacfb" />
+<img width="493" height="828" alt="image" src="https://github.com/user-attachments/assets/eba7a3ec-75c1-4935-9538-22eb5f065d47" />
+
+Prompt Injection
+<img width="487" height="822" alt="image" src="https://github.com/user-attachments/assets/ac5bdbc4-9ac5-4912-b75e-798dfa5a042d" />
+
+Uji Kegagalan 
+<img width="502" height="831" alt="image" src="https://github.com/user-attachments/assets/f0c7937b-c5ad-4bb3-8b5a-397cbc84a785" />
 
 
 
