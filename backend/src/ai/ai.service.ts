@@ -53,6 +53,8 @@ export class AiService {
         throw new ServiceUnavailableException('Kuota atau batas permintaan Groq tercapai. Coba lagi nanti atau periksa kuota akun.');
       }
       if (response.status === 400) {
+        const providerError = await response.text();
+        console.error('Groq rejected the chat completion request:', providerError);
         throw new ServiceUnavailableException('Groq menolak permintaan. Periksa nama model dan konfigurasi GROQ_MODEL.');
       }
       if (!response.ok) throw new Error(`provider status ${response.status}`);
