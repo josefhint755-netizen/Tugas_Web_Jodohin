@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 import { filterProfiles, paginateProfiles, validateProfile } from './profile-utils';
 
-const API = 'http://localhost:3000';
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
 function App() {
   const [token, setToken] = useState(localStorage.getItem('jodohinToken') || '');
   const [mode, setMode] = useState('login');
